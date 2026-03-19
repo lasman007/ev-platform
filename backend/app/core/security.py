@@ -105,8 +105,12 @@ class RoleChecker:
         return current_user
 
 
-# Pre-built role checkers
+# Pre-built role checkers — fleet/admin portal
 require_admin = RoleChecker(["admin"])
 require_fleet_manager = RoleChecker(["admin", "fleet_manager"])
 require_supervisor = RoleChecker(["admin", "fleet_manager", "supervisor"])
 require_any_role = RoleChecker(["admin", "fleet_manager", "supervisor", "viewer"])
+
+# Pre-built role checkers — mobile app principals
+require_rider = RoleChecker(["rider"])
+require_driver = RoleChecker(["driver"])
