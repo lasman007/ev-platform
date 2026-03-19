@@ -2,7 +2,7 @@
 
 from sqlalchemy import (
     Column, Integer, String, Float, Boolean, DateTime, Date,
-    Text, func,
+    Text, ForeignKey, func,
 )
 from app.core.database import Base
 import enum
@@ -54,6 +54,10 @@ class Driver(Base):
     # Emergency contact
     emergency_contact_name = Column(String(200), nullable=True)
     emergency_contact_phone = Column(String(20), nullable=True)
+
+    # Mobile app link — connects a Driver record to a mobile User account
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True, unique=True,
+                     comment="Linked User account for mobile driver login")
 
     # Notes
     notes = Column(Text, nullable=True)
