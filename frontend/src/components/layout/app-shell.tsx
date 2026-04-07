@@ -63,6 +63,24 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
             );
           })}
+          
+          {user?.role === 'admin' && (
+            <>
+              <div className="pt-3 pb-1 px-3">
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-600">User Account</span>
+              </div>
+              <Link href="/administrators">
+                <div className={clsx('flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all',
+                  pathname?.startsWith('/administrators')
+                    ? 'bg-blue-600/15 text-blue-400 border border-blue-500/20'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-surface-3 border border-transparent'
+                )}>
+                  <span className="text-base shrink-0 w-5 text-center">🔑</span>
+                  {!collapsed && <span className="whitespace-nowrap">Administrators</span>}
+                </div>
+              </Link>
+            </>
+          )}
         </nav>
 
         {/* Collapse toggle */}
