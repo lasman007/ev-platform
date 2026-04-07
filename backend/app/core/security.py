@@ -16,6 +16,11 @@ security_scheme = HTTPBearer(auto_error=False)
 
 
 def hash_password(password: str) -> str:
+    """Hash a password using bcrypt (truncates to 72 bytes max)."""
+    # 🔑 CRITICAL: Bcrypt has a 72-byte password limit - truncate BEFORE hashing
+    if len(password) > 72:
+        password = password[:72]
+    # Now hash the truncated password
     return pwd_context.hash(password)
 
 

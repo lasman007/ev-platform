@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: '/trips', label: 'Trips', icon: '🛣' },
   { href: '/vehicles', label: 'Vehicles', icon: '⚡' },
   { href: '/drivers', label: 'Drivers', icon: '👤' },
+  { href: '/banks', label: 'Banks', icon: '🛣' },
   { href: '/assignments', label: 'Assignments', icon: '🔗' },
   { href: '/tracking', label: 'Live Map', icon: '◎' },
 ];

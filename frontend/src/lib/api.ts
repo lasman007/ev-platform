@@ -591,3 +591,213 @@ export const trips = {
     });
   },
 };
+// Add these types and exports to your existing api.ts
+
+// ============ TYPES ============
+
+export interface BankInstitution {
+  id: number;
+  bank_name: string;
+  bank_code?: string;
+  bank_short_name?: string;
+  contact_email?: string;
+  contact_phone?: string;
+  contact_person_name?: string;
+  business_address?: string;
+  partnership_status: string;
+  partnership_start_date?: string;
+  commission_rate?: number;
+  notes?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BankUser {
+  id: number;
+  bank_institution_id: number;
+  bank_name?: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+  role: string;
+  is_active: boolean;
+  notes?: string;
+  created_at: string;
+}
+
+export interface BankCustomer {
+  id: number;
+  bank_institution_id: number;
+  bank_name?: string;
+  onboarded_by_bank_user_id: number;
+  onboarded_by_name?: string;
+  first_name: string;
+  last_name: string;
+  phone: string;
+  email?: string;
+  date_of_birth?: string;
+  address?: string;
+  nin?: string;
+  bvn?: string;
+  nin_verified: boolean;
+  bvn_verified: boolean;
+  verification_status: string;
+  application_status: string;
+  product_type?: string;
+  emergency_contact_name?: string;
+  emergency_contact_phone?: string;
+  notes?: string;
+  created_at: string;
+}
+
+export interface BankCustomerStats {
+  total_customers: number;
+  verified: number;
+  pending: number;
+  rejected: number;
+  by_bank: Array<{ bank_name: string; count: number }>;
+}
+
+// ============ API FUNCTIONS ============
+
+// Bank Institutions
+export const bankInstitutions = {
+  async list(params?: { skip?: number; limit?: number; status?: string; search?: string }) {
+    const query = new URLSearchParams();
+    if (params?.skip) query.set('skip', String(params.skip));
+    if (params?.limit) query.set('limit', String(params.limit));
+    if (params?.status) query.set('status', params.status);
+    if (params?.search) query.set('search', params.search);
+    const qs = query.toString();
+    return request<{ institutions: BankInstitution[]; total: number }>(
+      `/admin/bank-institutions/${qs ? `?${qs}` : ''}`
+    );
+  },
+
+  async get(id: number): Promise<BankInstitution> {
+    return request(`/admin/bank-institutions/${id}`);
+  },
+
+  async create(data: any): Promise<BankInstitution> {
+    return request('/admin/bank-institutions/', { method: 'POST', body: JSON.stringify(data) });
+  },
+
+  async update(id: number, data: any): Promise<BankInstitution> {
+    return request(`/admin/bank-institutions/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+  },
+};
+
+// Bank Users
+export const bankUsers = {
+  async list(params?: { skip?: number; limit?: number; bank_id?: number; is_active?: boolean; search?: string }) {
+    const query = new URLSearchParams();
+    if (params?.skip) query.set('skip', String(params.skip));
+    if (params?.limit) query.set('limit', String(params.limit));
+    if (params?.bank_id) query.set('bank_id', String(params.bank_id));
+    if (params?.is_active !== undefined) query.set('is_active', String(params.is_active));
+    if (params?.search) query.set('search', params.search);
+    const qs = query.toString();
+    return request<{ users: BankUser[]; total: number }>(`/admin/bank-users/${qs ? `?${qs}` : ''}`);
+  },
+
+  async create(data: any): Promise<BankUser> {
+    return request('/admin/bank-users/', { method: 'POST', body: JSON.stringify(data) });
+  },
+
+  async toggleStatus(id: number): Promise<BankUser> {
+    return request(`/admin/bank-users/${id}/toggle-status`, { method: 'PUT' });
+  },
+};
+
+// Bank Customers
+export const bankCustomers = {
+  async list(params?: { 
+    skip?: number; 
+    limit?: number; 
+    bank_id?: number; 
+    verification_status?: string;
+    application_status?: string;
+    search?: string;
+  }) {
+    const query = new URLSearchParams();
+    if (params?.skip) query.set('skip', String(params.skip));
+    if (params?.limit) query.set('limit', String(params.limit));
+    if (params?.bank_id) query.set('bank_id', String(params.bank_id));
+    if (params?.verification_status) query.set('verification_status', params.verification_status);
+    if (params?.application_status) query.set('application_status', params.application_status);
+    if (params?.search) query.set('search', params.search);
+    const qs = query.toString();
+    return request<{ customers: BankCustomer[]; total: number }>(`/admin/bank-customers/${qs ? `?${qs}` : ''}`);
+  },
+
+  async get(id: number): Promise<BankCustomer> {
+    return request(`/admin/bank-customers/${id}`);
+  },
+
+  async stats(): Promise<BankCustomerStats> {
+    return request('/admin/bank-customers/stats');
+  },
+};
+// Add this to your frontend/src/lib/api.ts file
+
+// ============ Bank Customer Types ============
+// Find the Bank interface and update it to include all fields
+export interface Bank {
+  id: number;
+  first_name: string;
+  last_name: string;
+  phone: string;
+  email: string | null;
+  bank_name: string;
+  nin: string | null;
+  bvn: string | null;
+  nin_verified: boolean;
+  date_of_birth?: string | null;      // Add this
+  address?: string | null;            // Add this (fixes the error)
+  profile_photo_url?: string | null;
+  emergency_contact_name: string | null;
+  emergency_contact_phone: string | null;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface BankListResponse {
+  banks: Bank[];
+  total: number;
+}
+
+// frontend/src/lib/api.ts - Add this
+export interface VerifiedCustomer {
+  id: number;
+  first_name: string;
+  last_name: string;
+  phone: string;
+  email: string | null;
+  bank_name: string;
+  onboarded_by: string;
+  verified_by: string | null;
+  verification_date: string | null;
+  created_at: string;
+}
+
+export interface VerifiedCustomerListResponse {
+  customers: VerifiedCustomer[];
+  total: number;
+}
+
+export const banks = {
+  async list(params?: { skip?: number; limit?: number; bank_id?: number; search?: string }) {
+    const query = new URLSearchParams();
+    if (params?.skip) query.set('skip', String(params.skip));
+    if (params?.limit) query.set('limit', String(params.limit));
+    if (params?.bank_id) query.set('bank_id', String(params.bank_id));
+    if (params?.search) query.set('search', params.search);
+    const qs = query.toString();
+    return request<VerifiedCustomerListResponse>(`/banks/${qs ? `?${qs}` : ''}`);
+  },
+  
+  async getStats(): Promise<any> {
+    return request('/banks/stats');
+  }
+};

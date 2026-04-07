@@ -10,7 +10,7 @@ from app.core.security import get_current_user, require_fleet_manager, require_s
 from app.models.trip import Trip, FareConfig
 from app.models.vehicle import Vehicle
 from app.models.driver import Driver
-from app.models.assignment import VehicleAssignment
+from app.models.vehicle_assignment import VehicleAssignment
 from app.models.tracking import GPSTracking
 from app.models.user import User
 from app.schemas.trip import (

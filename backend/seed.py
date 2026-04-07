@@ -9,45 +9,8 @@ from app.models.user import User
 from app.models.vehicle import Vehicle
 from app.models.driver import Driver
 from app.models.tracking import GPSTracking, Geofence
-
-# Abuja area coordinates
-ABUJA_CENTER = (9.0579, 7.4951)
-ABUJA_BOUNDS = {
-    "lat_min": 8.90, "lat_max": 9.20,
-    "lng_min": 7.35, "lng_max": 7.65,
-}
-
-EV_MAKES = [
-    ("BYD", "e6", 82.0, 400),
-    ("BYD", "Atto 3", 60.5, 345),
-    ("BYD", "Dolphin", 44.9, 310),
-    ("BYD", "Seal", 82.5, 500),
-    ("JAC", "iEV7S", 66.0, 300),
-    ("Hyundai", "Kona Electric", 64.0, 305),
-    ("Nissan", "Leaf", 40.0, 270),
-]
-
-NIGERIAN_FIRST_NAMES = [
-    "Chukwuemeka", "Adebayo", "Oluwaseun", "Ibrahim", "Nnamdi",
-    "Funke", "Blessing", "Emeka", "Yusuf", "Aisha",
-    "Tunde", "Ngozi", "Obi", "Fatima", "Chidi",
-    "Ade", "Kemi", "Uche", "Musa", "Amina",
-]
-
-NIGERIAN_LAST_NAMES = [
-    "Okonkwo", "Adeyemi", "Okafor", "Mohammed", "Eze",
-    "Abubakar", "Ogundimu", "Nwosu", "Bello", "Onwueme",
-    "Adeniyi", "Chukwu", "Lawal", "Nwachukwu", "Olayinka",
-]
-
-ABUJA_PLATES_PREFIX = ["ABJ", "FCT", "GWA", "KUJ", "NAS", "KWL"]
-
-
-def random_abuja_coord():
-    lat = random.uniform(ABUJA_BOUNDS["lat_min"], ABUJA_BOUNDS["lat_max"])
-    lng = random.uniform(ABUJA_BOUNDS["lng_min"], ABUJA_BOUNDS["lng_max"])
-    return round(lat, 6), round(lng, 6)
-
+from app.models.vehicle_assignment import VehicleAssignment
+from app.models.trip import FareConfig, Trip 
 
 async def seed():
     async with engine.begin() as conn:
@@ -148,7 +111,7 @@ async def seed():
         print(f"Created {len(vehicles)} vehicles")
 
         # --- Assignments (proper vehicle-driver binding) ---
-        from app.models.assignment import VehicleAssignment
+        # from backend.app.models.vehicle_assignments import VehicleAssignment
 
         active_drivers = [d for d in drivers if d.status == "active"]
         assigned_vehicles = [v for v in vehicles if v.status == "assigned"]
@@ -393,6 +356,45 @@ async def seed():
         print("  Admin:      admin@evfleet.ng / admin123")
         print("  Fleet Mgr:  fleet@evfleet.ng / fleet123")
         print("  Supervisor: supervisor@evfleet.ng / super123")
+
+# Abuja area coordinates
+ABUJA_CENTER = (9.0579, 7.4951)
+ABUJA_BOUNDS = {
+    "lat_min": 8.90, "lat_max": 9.20,
+    "lng_min": 7.35, "lng_max": 7.65,
+}
+
+EV_MAKES = [
+    ("BYD", "e6", 82.0, 400),
+    ("BYD", "Atto 3", 60.5, 345),
+    ("BYD", "Dolphin", 44.9, 310),
+    ("BYD", "Seal", 82.5, 500),
+    ("JAC", "iEV7S", 66.0, 300),
+    ("Hyundai", "Kona Electric", 64.0, 305),
+    ("Nissan", "Leaf", 40.0, 270),
+]
+
+NIGERIAN_FIRST_NAMES = [
+    "Chukwuemeka", "Adebayo", "Oluwaseun", "Ibrahim", "Nnamdi",
+    "Funke", "Blessing", "Emeka", "Yusuf", "Aisha",
+    "Tunde", "Ngozi", "Obi", "Fatima", "Chidi",
+    "Ade", "Kemi", "Uche", "Musa", "Amina",
+]
+
+NIGERIAN_LAST_NAMES = [
+    "Okonkwo", "Adeyemi", "Okafor", "Mohammed", "Eze",
+    "Abubakar", "Ogundimu", "Nwosu", "Bello", "Onwueme",
+    "Adeniyi", "Chukwu", "Lawal", "Nwachukwu", "Olayinka",
+]
+
+ABUJA_PLATES_PREFIX = ["ABJ", "FCT", "GWA", "KUJ", "NAS", "KWL"]
+
+
+def random_abuja_coord():
+    lat = random.uniform(ABUJA_BOUNDS["lat_min"], ABUJA_BOUNDS["lat_max"])
+    lng = random.uniform(ABUJA_BOUNDS["lng_min"], ABUJA_BOUNDS["lng_max"])
+    return round(lat, 6), round(lng, 6)
+
 
 
 if __name__ == "__main__":
